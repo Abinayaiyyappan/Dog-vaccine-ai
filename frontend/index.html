@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dog Vaccination Check</title>
+</head>
+<body>
+
+<h2>Check Dog Vaccination</h2>
+
+<input type="file" id="imageInput" />
+<button onclick="uploadImage()">Upload</button>
+
+<p id="result"></p>
+
+<script>
+async function uploadImage() {
+    const fileInput = document.getElementById("imageInput");
+    const result = document.getElementById("result");
+
+    if (!fileInput.files.length) {
+        alert("Please select an image");
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+
+    result.innerText = "Checking...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:8000/test_upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        result.innerText =
+            "Embedding length: " + data.embedding_length;
+
+    } catch (error) {
+        result.innerText = "Error connecting to backend";
+    }
+}
+</script>
+
+</body>
+</html>
